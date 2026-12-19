@@ -1,0 +1,539 @@
+Q1
+
+
+
+Step 1: Open Command Prompt
+Press Windows + R, type cmd and press Enter.
+
+Check Java installation.
+java -version
+
+
+Check Maven installation.
+mvn -version
+
+
+If both commands display their versions, continue to the next step.
+Step 2: Create a Maven project
+Enter the following commands in CMD.
+cd /d C:\
+
+
+Copy and paste the following complete command.
+mvn archetype:generate -DgroupId=com.example -DartifactId=MavenProject16 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+
+Wait until the project creation is completed.
+
+Expected output:
+BUILD SUCCESS
+
+
+Step 3: Navigate to the project folder
+Enter the following command in CMD.
+cd MavenProject16
+
+
+Check the project files.
+dir
+
+
+Step 4: Check project structure
+tree /f
+
+
+Expected project structure:
+MavenProject16
+│   pom.xml
+│
+└───src
+    ├───main
+    │   └───java
+    │       └───com
+    │           └───example
+    │                   App.java
+    │
+    └───test
+        └───java
+            └───com
+                └───example
+                        AppTest.java
+
+
+Step 5: Open Java program
+Make sure CMD is inside C:\MavenProject16.
+
+Enter:
+notepad src\main\java\com\example\App.java
+
+
+Press Ctrl + A, remove the existing code and paste the following code.
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+        System.out.println("Welcome to Maven");
+    }
+}
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open pom.xml file
+Return to CMD and enter:
+notepad pom.xml
+
+
+Press Ctrl + A, remove the existing code and paste the following complete XML code.
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MavenProject16</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
+
+Press Ctrl + S and close Notepad.
+
+Here, JUnit is added as a dependency for testing the Java application.
+Step 7: Check Maven dependencies
+Return to CMD and enter:
+mvn dependency:tree
+
+
+Expected output includes:
+com.example:MavenProject16:jar:1.0-SNAPSHOT
+\- junit:junit:jar:4.13.2:test
+
+BUILD SUCCESS
+
+
+Step 8: Clean the Maven project
+mvn clean
+
+
+Expected output:
+BUILD SUCCESS
+
+
+Step 9: Compile Java code using Maven
+mvn compile
+
+
+Wait until Maven downloads the required dependencies and compiles the Java program.
+
+Expected output:
+Compiling source files
+
+BUILD SUCCESS
+
+
+Step 10: Check compiled Java file
+dir target\classes\com\example
+
+
+Expected output:
+App.class
+
+
+Step 11: Run the Java application
+Enter the following command in CMD.
+java -cp target/classes com.example.App
+
+
+Expected output:
+Hello World
+Welcome to Maven
+
+
+Step 12: Run Maven tests
+mvn test
+
+
+Expected output:
+Tests run: 1, Failures: 0, Errors: 0
+
+BUILD SUCCESS
+
+
+Step 13: Generate JAR file
+mvn package
+
+
+Expected output:
+BUILD SUCCESS
+
+
+Step 14: Verify generated JAR file
+dir target
+
+
+You should see:
+MavenProject16-1.0-SNAPSHOT.jar
+
+
+Step 15: Run the application using JAR file
+java -cp target/MavenProject16-1.0-SNAPSHOT.jar com.example.App
+
+
+Final expected output:
+Hello World
+Welcome to Maven
+
+
+
+
+
+
+
+
+Q2
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu.
+
+Search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir CIProject16
+cd CIProject16
+
+
+Step 4: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Practical</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins</h2>
+    <p>CI/CD Deployment Successful</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 5: Initialize Git repository
+Return to Git Bash.
+git init -b main
+
+
+Step 6: Add and commit HTML file
+git status
+git add index.html
+git commit -m "Created HTML website"
+
+
+Step 7: Create a GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Sign in to your GitHub account.
+
+Enter the following details:
+Field	Value
+Repository name	CIProject16
+Visibility	Public
+Add README	No
+Add .gitignore	No
+Add license	No
+Click Create repository.
+Step 8: Connect local repository to GitHub
+Copy the HTTPS URL of your GitHub repository.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/CIProject16.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 9: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+
+Open your GitHub repository and refresh the page.
+
+You should see the index.html file.
+Step 10: Start Jenkins
+Press Windows + R.
+
+Type:
+services.msc
+
+
+Press Enter.
+
+Find Jenkins in the services list.
+
+Right-click Jenkins → Start.
+
+If Jenkins is already running, continue to the next step.
+Step 11: Open Jenkins Dashboard
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Enter your Jenkins username and password.
+
+Click Sign in.
+Step 12: Check Jenkins plugins
+Go to:
+Dashboard → Manage Jenkins → Plugins
+
+
+Check whether the Git plugin is installed.
+
+If not, go to Available plugins, search for Git and install it.
+Step 13: Start Apache web server
+Open the Windows Start menu.
+
+Search for XAMPP Control Panel and open it.
+
+Click Start in front of Apache.
+
+Open Google Chrome and enter:
+http://localhost
+
+
+If the XAMPP page opens, Apache is running successfully.
+Step 14: Create a new Jenkins project
+Open Jenkins Dashboard.
+
+Click New Item.
+
+Enter the project name:
+CI-CD-Project16
+
+
+Select Freestyle project.
+
+Click OK.
+Step 15: Configure General section
+In the Description box, enter:
+CI/CD using Jenkins, Git and Apache Server
+
+
+Step 16: Configure Source Code Management
+Scroll down to Source Code Management.
+
+Select Git.
+
+In the Repository URL box, enter:
+https://github.com/YOUR_USERNAME/CIProject16.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+
+Keep Credentials as None because the repository is public.
+
+In Branch Specifier, remove */master and enter:
+*/main
+
+
+Step 17: Configure Build Triggers
+Scroll down to Build Triggers.
+
+Select Poll SCM.
+
+In the Schedule box, enter:
+* * * * *
+
+
+Jenkins will check the GitHub repository for new changes every minute.
+Step 18: Configure Build Steps
+Scroll down to the Build Steps section.
+
+Click Add build step.
+
+Select Execute Windows batch command.
+
+Copy and paste the following complete commands into the Command box.
+echo Build Started
+
+if not exist index.html exit /b 1
+
+findstr /C:"Hello World" index.html
+if errorlevel 1 exit /b 1
+
+echo Test Successful
+
+if not exist C:\xampp\htdocs\CIProject16 mkdir C:\xampp\htdocs\CIProject16
+
+copy /Y index.html C:\xampp\htdocs\CIProject16\index.html
+if errorlevel 1 exit /b 1
+
+echo Deployment Successful
+
+
+These commands test the HTML file and copy it to the Apache web server directory.
+Step 19: Save Jenkins configuration
+Scroll down to the bottom.
+
+Click Apply and then click Save.
+Step 20: Build the project
+Open your CI-CD-Project16 job.
+
+Click Build Now.
+
+Wait until the build is completed.
+Step 21: Check Console Output
+Under Build History, click #1.
+
+Click Console Output.
+
+Expected output:
+Build Started
+<h1>Hello World</h1>
+Test Successful
+1 file(s) copied.
+Deployment Successful
+Finished: SUCCESS
+
+
+Step 22: Verify deployed website
+Open Google Chrome and enter:
+http://localhost/CIProject16/
+
+
+Expected browser output:
+Hello World
+
+Welcome to Jenkins
+
+CI/CD Deployment Successful
+
+
+Step 23: Modify index.html file
+Return to Git Bash.
+
+Enter:
+cd /c/CIProject16
+notepad index.html
+
+
+Press Ctrl + A, remove the existing code and paste the following updated code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Practical</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins</h2>
+    <p>CI/CD Deployment Successful</p>
+    <h3>Automatic Deployment Successful</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 24: Check Git status and differences
+Return to Git Bash.
+git status
+git diff
+
+
+Press q to exit if required.
+Step 25: Commit and push updated code
+git add index.html
+git commit -m "Updated website content"
+git push origin main
+
+
+Step 26: Verify automatic Jenkins build
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Open the CI-CD-Project16 job.
+
+Wait for the next polling cycle.
+
+Jenkins should automatically start build #2.
+
+Do not click Build Now manually.
+Step 27: Check automatic build Console Output
+Click the latest build number → Console Output.
+
+Expected output:
+Started by an SCM change
+Build Started
+Test Successful
+1 file(s) copied.
+Deployment Successful
+Finished: SUCCESS
+
+
+Step 28: Verify automatically deployed website
+Open Google Chrome and enter:
+http://localhost/CIProject16/
+
+
+Press Ctrl + F5.
+
+Final expected output:
+Hello World
+
+Welcome to Jenkins
+
+CI/CD Deployment Successful
+
+Automatic Deployment Successful
+
+
+Step 29: Display Git commit history
+Return to Git Bash.
+git log --oneline
+
+
+Expected output:
+b234567 Updated website content
+a123456 Created HTML website
+
+
+CI/CD Working Flow
+
+

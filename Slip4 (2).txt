@@ -1,0 +1,474 @@
+Q1
+
+
+Step 1: Open Command Prompt (CMD)
+Press Windows + R, type cmd and press Enter.
+Step 2: Check Java installation
+Enter the following commands in CMD.
+java -version
+javac -version
+
+
+Step 3: Check Maven installation
+mvn -version
+
+
+If Maven is installed, it will display the Maven version and Java version.
+Step 4: Create a project folder
+Enter the following commands in CMD.
+mkdir C:\MavenPractical4
+cd /d C:\MavenPractical4
+
+
+Your CMD location should be:
+C:\MavenPractical4>
+
+
+Step 5: Create a Maven project
+Copy and paste the following complete command into CMD.
+mvn archetype:generate -DgroupId=com.example -DartifactId=MyProject -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+
+Press Enter and wait until the downloading process is completed.
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Step 6: Open the project directory
+cd MyProject
+
+
+Your CMD location should be:
+C:\MavenPractical4\MyProject>
+
+
+Step 7: Check project structure
+tree /f
+
+
+Expected project structure:
+MyProject
+│   pom.xml
+│
+└───src
+    ├───main
+    │   └───java
+    │       └───com
+    │           └───example
+    │                   App.java
+    │
+    └───test
+        └───java
+            └───com
+                └───example
+                        AppTest.java
+
+
+Step 8: Open App.java file
+Enter the following command in CMD.
+notepad src\main\java\com\example\App.java
+
+
+Notepad will open the Java file.
+
+Press Ctrl + A, remove the existing code and paste the following code.
+package com.example;
+
+public class App {
+    public int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        App obj = new App();
+        System.out.println("Hello World");
+        System.out.println("Addition: " + obj.add(10, 20));
+    }
+}
+
+
+Press Ctrl + S and close Notepad.
+Step 9: Open AppTest.java file
+Return to CMD and enter:
+notepad src\test\java\com\example\AppTest.java
+
+
+Remove the existing code and paste the following code.
+package com.example;
+
+import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+public class AppTest {
+    @Test
+    public void testAdd() {
+        App obj = new App();
+        assertEquals(30, obj.add(10, 20));
+    }
+}
+
+
+Press Ctrl + S and close Notepad.
+Step 10: Open pom.xml file
+Return to CMD and enter:
+notepad pom.xml
+
+
+Press Ctrl + A and remove all existing content.
+
+Copy and paste the following XML code.
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MyProject</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>jar</packaging>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
+
+Press Ctrl + S and close Notepad.
+Step 11: Download Maven dependencies
+Return to CMD.
+
+Make sure you are inside the following directory.
+C:\MavenPractical4\MyProject>
+
+
+Enter:
+mvn dependency:resolve
+
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Step 12: Compile Java code
+Enter the following command in CMD.
+mvn compile
+
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Maven automatically creates the target folder containing compiled Java files.
+Step 13: Run Java program
+java -cp target/classes com.example.App
+
+
+Expected output:
+Hello World
+Addition: 30
+
+
+Step 14: Run test cases
+Enter the following command in CMD.
+mvn test
+
+
+Expected output:
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] BUILD SUCCESS
+
+
+This confirms that the addition test case has passed.
+Step 15: Generate JAR file
+Enter the following command in CMD.
+mvn package
+
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Maven automatically generates a JAR file inside the target folder.
+Step 16: Check generated JAR file
+Enter:
+dir target
+
+
+You should see the following JAR file.
+MyProject-1.0-SNAPSHOT.jar
+
+
+Step 17: Open target folder
+Enter the following command in CMD.
+explorer target
+
+
+File Explorer will open the target folder.
+
+You should see the following files and folders.
+target
+│   MyProject-1.0-SNAPSHOT.jar
+│
+├───classes
+├───test-classes
+├───surefire-reports
+└───maven-archiver
+
+
+Step 18: Execute the generated JAR file
+Return to CMD and enter:
+java -cp target/MyProject-1.0-SNAPSHOT.jar com.example.App
+
+
+Expected output:
+Hello World
+Addition: 30
+
+
+
+
+
+
+
+Q2
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+Step 2: Check Git installation
+git --version
+
+
+Step 3: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 4: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir GitProject4
+cd GitProject4
+
+
+Step 5: Initialize Git repository
+git init -b main
+
+
+Expected output:
+Initialized empty Git repository
+
+
+Step 6: Create an index.html file
+Enter the following commands in Git Bash.
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 7: Open HTML file in browser
+Return to Git Bash and enter:
+start index.html
+
+
+Expected browser output:
+Hello World
+Welcome to Git Practical
+
+
+Step 8: Check Git status
+git status
+
+
+Expected output:
+On branch main
+
+No commits yet
+
+Untracked files:
+    index.html
+
+
+Step 9: Add file to staging area
+git add index.html
+
+
+Step 10: Check staging area
+git status
+
+
+Expected output:
+Changes to be committed:
+    new file: index.html
+
+
+Step 11: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 12: View Git log history
+git log
+
+
+This command displays commit ID, author name, date and commit message.
+
+Press q to exit if required.
+Step 13: Modify the HTML file
+Enter the following command in Git Bash.
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+    <h2>Learning Git Commands</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 14: Check modified file status
+Return to Git Bash and enter:
+git status
+
+
+Expected output:
+Changes not staged for commit:
+    modified: index.html
+
+
+Step 15: Display differences between working directory and last commit
+git diff HEAD
+
+
+Expected output:
+     <h1>Hello World</h1>
+     <p>Welcome to Git Practical</p>
++    <h2>Learning Git Commands</h2>
+ </body>
+ </html>
+
+
+The + symbol indicates newly added content.
+
+Press q to exit if required.
+Step 16: Add modified file to staging area
+git add index.html
+
+
+Step 17: Commit modified file
+git commit -m "Added new heading to website"
+
+
+Step 18: Modify HTML file again
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+    <h2>Learning Git Commands</h2>
+    <p>Git Practical Completed</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 19: Check status and differences
+git status
+git diff HEAD
+
+
+Step 20: Add and commit changes
+git add index.html
+git commit -m "Added final paragraph"
+
+
+Step 21: Display complete commit history
+git log
+
+
+Press q to exit if required.
+Step 22: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Added final paragraph
+b62a345 Added new heading to website
+a51b234 Created HTML project
+
+
+Step 23: Display chronological history of commits
+Enter the following command to display commits from oldest to newest.
+git log --reverse
+
+
+To display chronological history in short format:
+git log --reverse --oneline
+
+
+Expected output:
+a51b234 Created HTML project
+b62a345 Added new heading to website
+c73d456 Added final paragraph
+
+
+Step 24: Verify final Git status
+git status
+
+
+Expected output:
+On branch main
+nothing to commit, working tree clean
+
+
+Step 25: Verify final HTML output
+start index.html
+
+
+Expected browser output:
+Hello World
+Welcome to Git Practical
+Learning Git Commands
+Git Practical Completed
+
+
+

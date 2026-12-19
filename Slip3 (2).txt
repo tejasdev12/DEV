@@ -1,0 +1,474 @@
+Q1
+
+
+Step 1: Start Apache Server
+Open the Windows Start menu and search for XAMPP Control Panel.
+
+Open XAMPP Control Panel and click Start in front of Apache.
+
+Open Google Chrome and enter:
+http://localhost
+
+
+If the XAMPP page opens, Apache is running successfully.
+Step 2: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 3: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 4: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir CICDProject
+cd CICDProject
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Practical</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins CI/CD</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Initialize Git repository
+Return to Git Bash and enter:
+git init -b main
+git status
+git add index.html
+git commit -m "Created HTML website"
+
+
+Step 7: Create a repository on GitHub
+Open Google Chrome and visit:
+https://github.com/new
+
+
+Sign in to your GitHub account.
+
+Enter the following details:
+- Repository name: CICDProject
+- Visibility: Public
+- Add README: No
+- Add .gitignore: No
+- Add license: No
+Click Create repository.
+Step 8: Connect local repository to GitHub
+Copy the HTTPS URL of your GitHub repository.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/CICDProject.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 9: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+
+Open your GitHub repository and refresh the page. You should see the index.html file.
+Step 10: Start Jenkins
+Press Windows + R, type the following and press Enter.
+services.msc
+
+
+Find Jenkins in the services list.
+
+Right-click Jenkins and click Start if it is not already running.
+Step 11: Open Jenkins Dashboard
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Enter your Jenkins username and password.
+
+Click Sign in.
+Step 12: Check Git plugin
+Go to:
+Dashboard → Manage Jenkins → Plugins → Installed plugins
+
+
+Search for Git.
+
+If the Git plugin is not installed, go to Available plugins, search for Git and install it.
+Step 13: Create a Jenkins project
+Go to Jenkins Dashboard and click New Item.
+
+Enter the project name:
+CICD-WebProject
+
+
+Select Freestyle project.
+
+Click OK.
+Step 14: Configure General section
+In the Description box, enter:
+CI/CD Web Development using Jenkins, Git and Apache
+
+
+Step 15: Configure Source Code Management
+Scroll down to Source Code Management.
+
+Select Git.
+
+In the Repository URL box, enter your actual GitHub repository URL.
+https://github.com/YOUR_USERNAME/CICDProject.git
+
+
+Keep Credentials as None because the repository is public.
+
+In Branch Specifier, enter:
+*/main
+
+
+Step 16: Configure Build Triggers
+Scroll down to Build Triggers.
+
+Select Poll SCM.
+
+In the Schedule box, enter:
+* * * * *
+
+
+Jenkins will check GitHub for new changes every minute.
+Step 17: Configure Build Steps
+Scroll down to the Build Steps section.
+
+Click Add build step.
+
+Select Execute Windows batch command.
+
+Copy and paste the following commands into the Command box.
+if not exist "%WORKSPACE%\index.html" exit /b 1
+if not exist "C:\xampp\htdocs\CICDProject" mkdir "C:\xampp\htdocs\CICDProject"
+copy /Y "%WORKSPACE%\index.html" "C:\xampp\htdocs\CICDProject\index.html"
+
+
+These commands check that the HTML file exists and copy it from the Jenkins workspace to the Apache server.
+Step 18: Save Jenkins configuration
+Scroll down to the bottom of the page.
+
+Click Apply and then click Save.
+Step 19: Build the project
+Open the CICD-WebProject job in Jenkins.
+
+Click Build Now.
+
+Wait until the build is completed.
+
+Under Build History, click #1.
+
+Click Console Output.
+
+Expected output:
+1 file(s) copied.
+Finished: SUCCESS
+
+
+Step 20: Check deployed website
+Open Google Chrome and enter:
+http://localhost/CICDProject/
+
+
+Expected output:
+Hello World
+Welcome to Jenkins CI/CD
+
+
+Step 21: Modify the HTML file
+Return to Git Bash.
+cd /c/CICDProject
+notepad index.html
+
+
+Remove the existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CI/CD Practical</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins CI/CD</h2>
+    <h3>Automatic Deployment Successful</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 22: Commit and push updated code
+Return to Git Bash and enter:
+git status
+git add index.html
+git commit -m "Updated website content"
+git push origin main
+
+
+Step 23: Check automatic build in Jenkins
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Open the CICD-WebProject job.
+
+Wait for the next polling cycle.
+
+Jenkins should automatically start build #2.
+
+Click #2 and open Console Output.
+
+Expected output:
+Finished: SUCCESS
+
+
+Step 24: Verify updated website
+Open Google Chrome and enter:
+http://localhost/CICDProject/
+
+
+Press Ctrl + F5 to refresh the website.
+
+Expected output:
+Hello World
+Welcome to Jenkins CI/CD
+Automatic Deployment Successful
+
+
+
+
+
+Q2
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu and search for Git Bash.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+cd /c
+mkdir GitBranchProject
+cd GitBranchProject
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+start index.html
+
+
+Step 7: Check Git status
+git status
+
+
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 10: Create a GitHub repository
+Open Google Chrome and visit:
+https://github.com/new
+
+
+Sign in to your GitHub account.
+
+Enter the following details:
+- Repository name: GitBranchProject
+- Visibility: Public
+- Add README: No
+- Add .gitignore: No
+- Add license: No
+Click Create repository.
+Step 11: Connect local repository to GitHub
+Copy the HTTPS URL of your GitHub repository.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/GitBranchProject.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 12: Verify remote repository
+git remote -v
+
+
+Step 13: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+Step 14: Verify GitHub repository
+Open your GitHub repository in Chrome.
+
+Refresh the page.
+
+You should see the index.html file.
+Step 15: Create a new branch
+Return to Git Bash and enter:
+git branch feature
+
+
+Step 16: Switch to feature branch
+git checkout feature
+
+
+Step 17: Check current branch
+git branch
+
+
+Expected output:
+* feature
+  main
+
+
+Step 18: Modify HTML file in feature branch
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+    <h2>This is Feature Branch</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 19: Check modified file
+git status
+
+
+Step 20: Display file changes
+git diff
+
+
+Press q to exit if required.
+Step 21: Add and commit feature branch changes
+git add index.html
+git commit -m "Added feature branch content"
+
+
+Step 22: Push feature branch to GitHub
+git push -u origin feature
+
+
+Step 23: Switch back to main branch
+git checkout main
+
+
+Step 24: Merge feature branch into main branch
+git merge --no-ff feature -m "Merged feature branch into main"
+
+
+Step 25: Verify merged HTML file
+cat index.html
+
+
+Step 26: Push merged main branch to GitHub
+git push origin main
+
+
+Step 27: Display chronological history of commits
+git log
+
+
+This command displays commit ID, author, date and commit message.
+
+Press q to exit.
+Step 28: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Merged feature branch into main
+b62a345 Added feature branch content
+a51b234 Created HTML project
+
+
+Step 29: Display commits from oldest to newest
+git log --reverse --oneline
+
+
+Step 30: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 31: Display local and remote branches
+git branch -a
+
+
+Expected output:
+  feature
+* main
+  remotes/origin/feature
+  remotes/origin/main
+
+
+Step 32: Verify final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+

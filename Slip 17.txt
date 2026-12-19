@@ -1,0 +1,522 @@
+Q1
+
+
+Q.1 Bitbucket Repository and Branch Management [13 Marks]
+Task 1: Repository Setup and Branching
+Step 1: Open Bitbucket website
+Open Google Chrome and visit:
+
+https://bitbucket.org/
+
+Sign in to your Bitbucket account.
+Step 2: Create a new repository
+Click Create → Repository.
+
+Enter the following details:
+Field	Value
+Workspace	Select your workspace
+Project	Select or create a project
+Repository name	BitbucketProject17
+Include README	Yes
+Access level	Private
+Click Create repository.
+Step 3: Copy repository URL
+Open your newly created repository.
+
+Click Clone → HTTPS.
+
+Copy the repository URL.
+https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject17.git
+
+
+Step 4: Open Git Bash
+Open the Windows Start menu.
+
+Search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 5: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 6: Clone Bitbucket repository
+Enter the following commands in Git Bash.
+cd /c
+git clone https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject17.git
+
+
+Replace the example URL with your actual Bitbucket repository URL.
+
+Complete authentication if requested.
+Step 7: Navigate to project folder
+cd bitbucketproject17
+
+
+Step 8: Check repository status and branch
+git status
+git branch
+
+
+Expected output:
+* main
+
+
+If your branch is named master, execute:
+git branch -m main
+git push -u origin main
+
+
+Step 9: Create development branch
+git branch development
+
+
+Step 10: Switch to development branch
+git checkout development
+
+
+Step 11: Verify current branch
+git branch
+
+
+Expected output:
+* development
+  main
+
+
+Step 12: Create index.html file
+Enter the following commands in Git Bash.
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitbucket Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Bitbucket</h2>
+    <p>This is Development Branch</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 13: Check Git status
+git status
+
+
+Expected output:
+On branch development
+
+Untracked files:
+    index.html
+
+
+Step 14: Add file to staging area
+git add index.html
+
+
+Step 15: Commit changes
+git commit -m "Added HTML file in development branch"
+
+
+Step 16: Push development branch to Bitbucket
+git push -u origin development
+
+
+Step 17: Verify development branch
+Open your Bitbucket repository in Google Chrome.
+
+Refresh the page.
+
+Go to Source → Branch dropdown → development.
+
+You should see the index.html file.
+
+Task 1 is completed.
+Task 2: Pull Request and Code Review
+Step 18: Create a pull request
+Open your Bitbucket repository in Google Chrome.
+
+From the left-side menu, click Pull requests.
+
+Click Create pull request.
+Step 19: Select source and destination branches
+Enter the following details:
+Field	Value
+Source branch	development
+Destination branch	main
+Title	Merge development into main
+Description	Added a simple HTML application
+Step 20: Assign reviewer
+In the Reviewers section, select your team member if available.
+
+If no reviewer is available, perform a self-review by checking the code yourself.
+
+Click Create pull request.
+Step 21: Review HTML code
+Open the newly created pull request.
+
+Click the Diff or Files changed section.
+
+Check the index.html code.
+
+Return to Git Bash and test the HTML application.
+start index.html
+
+
+Expected browser output:
+Hello World
+
+Welcome to Bitbucket
+
+This is Development Branch
+
+
+Step 22: Add review comment
+Return to the Bitbucket pull request.
+
+Click the comment box and enter the following message after testing the application.
+HTML code reviewed and tested successfully.
+
+
+Click Add comment.
+Step 23: Merge pull request
+Click Merge.
+
+Select Merge commit if the merge strategy option is available.
+
+Click Confirm or Merge.
+Step 24: Verify merged changes
+Go to Bitbucket → Source.
+
+Select the main branch.
+
+You should see the index.html file.
+Step 25: Pull changes to local machine
+Return to Git Bash.
+git checkout main
+git pull origin main
+
+
+Step 26: Display commit history
+git log --reverse --oneline
+
+
+Expected output:
+a123456 Initial commit
+b234567 Added HTML file in development branch
+c345678 Merge development into main
+
+
+Step 27: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 28: Check final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+Step 29: Open HTML application
+start index.html
+
+
+Final expected output:
+Hello World
+
+Welcome to Bitbucket
+
+This is Development Branch
+
+
+
+Q2
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu.
+
+Search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir GitHubProject17
+cd GitHubProject17
+
+
+Step 4: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to GitHub</h2>
+    <p>This is my first GitHub project.</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 5: Open HTML application
+Return to Git Bash and enter:
+start index.html
+
+
+Expected browser output:
+Hello World
+
+Welcome to GitHub
+
+This is my first GitHub project.
+
+
+Step 6: Initialize Git repository
+git init -b main
+
+
+Expected output:
+Initialized empty Git repository in C:/GitHubProject17/.git/
+
+
+Step 7: Check Git status
+git status
+
+
+Expected output:
+On branch main
+
+No commits yet
+
+Untracked files:
+    index.html
+
+
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Check staging area
+git status
+
+
+Expected output:
+Changes to be committed:
+    new file: index.html
+
+
+Step 10: Commit changes
+git commit -m "Created initial HTML project"
+
+
+Step 11: Create a GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Sign in to your GitHub account.
+
+Enter the following details:
+Field	Value
+Repository name	GitHubProject17
+Visibility	Public
+Add README	No
+Add .gitignore	No
+Add license	No
+Click Create repository.
+Step 12: Copy GitHub repository URL
+Copy the HTTPS URL of your newly created repository.
+
+It will look similar to:
+https://github.com/YOUR_USERNAME/GitHubProject17.git
+
+
+Step 13: Connect local repository to GitHub
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/GitHubProject17.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 14: Verify remote repository
+git remote -v
+
+
+Expected output:
+origin https://github.com/YOUR_USERNAME/GitHubProject17.git (fetch)
+origin https://github.com/YOUR_USERNAME/GitHubProject17.git (push)
+
+
+Step 15: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+Step 16: Verify uploaded project
+Open your GitHub repository in Google Chrome.
+
+Refresh the page.
+
+You should see the index.html file.
+
+Click index.html to view the uploaded code.
+Step 17: Modify index.html file
+Return to Git Bash and enter:
+notepad index.html
+
+
+Press Ctrl + A, remove the existing code and paste the following updated code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to GitHub</h2>
+    <p>This is my first GitHub project.</p>
+    <h3>Git Operations Completed Successfully</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 18: Check modified file status
+git status
+
+
+Expected output:
+On branch main
+
+Changes not staged for commit:
+    modified: index.html
+
+
+Step 19: Display file differences
+git diff
+
+
+Expected output includes:
++    <h3>Git Operations Completed Successfully</h3>
+
+
+Press q to exit if required.
+Step 20: Add modified file to staging area
+git add index.html
+
+
+Step 21: Commit modified file
+git commit -m "Updated HTML page with new heading"
+
+
+Step 22: Push updated changes to GitHub
+git push origin main
+
+
+Step 23: Display commit history
+git log
+
+
+This command displays the commit ID, author name, date and commit message.
+
+Press q to exit if required.
+Step 24: Display short commit history
+git log --oneline
+
+
+Expected output:
+b234567 Updated HTML page with new heading
+a123456 Created initial HTML project
+
+
+Step 25: Display chronological history of commits
+git log --reverse --oneline
+
+
+Expected output:
+a123456 Created initial HTML project
+b234567 Updated HTML page with new heading
+
+
+This command displays commits from oldest to newest.
+Step 26: Display graphical commit history
+git log --oneline --graph --all
+
+
+Expected output:
+* b234567 Updated HTML page with new heading
+* a123456 Created initial HTML project
+
+
+Step 27: Pull changes from GitHub
+git pull origin main
+
+
+Expected output if there are no additional remote changes:
+Already up to date.
+
+
+Step 28: Check final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+Step 29: Verify updated project on GitHub
+Open your GitHubProject17 repository in Google Chrome.
+
+Refresh the page.
+
+Open index.html and verify the updated HTML code.
+
+Click the commits section to view both commits.
+Step 30: Open updated HTML application
+Return to Git Bash.
+start index.html
+
+
+Final expected output:
+Hello World
+
+Welcome to GitHub
+
+This is my first GitHub project.
+
+Git Operations Completed Successfully
+
+
+

@@ -1,0 +1,523 @@
+Q1
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir BitbucketProject
+cd BitbucketProject
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitbucket Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Bitbucket Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+Return to Git Bash and enter:
+start index.html
+
+
+Step 7: Check Git status
+git status
+
+
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 10: Open Bitbucket website
+Open Google Chrome and visit:
+https://bitbucket.org/
+
+
+Sign in to your Bitbucket account.
+
+If you do not have an account, create an account and set up a workspace.
+Step 11: Create a Bitbucket repository
+On the Bitbucket dashboard, click Create → Repository.
+
+Enter the following details:
+- Workspace: Select your workspace.
+- Project: Select or create a project.
+- Repository name: BitbucketProject
+- Include README: No
+- Version control system: Git, if displayed.
+Click Create repository.
+Step 12: Copy repository URL
+Open your newly created repository.
+
+Click Clone and select HTTPS.
+
+Copy the repository URL. It will look similar to:
+https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject.git
+
+
+Step 13: Connect local repository to Bitbucket
+Return to Git Bash and enter:
+git remote add origin https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject.git
+
+
+Replace the example URL with your actual Bitbucket repository URL.
+Step 14: Verify remote repository
+git remote -v
+
+
+Step 15: Push project to Bitbucket
+git push -u origin main
+
+
+Complete authentication if requested.
+
+If Git asks for HTTPS credentials, use your Atlassian account email and a Bitbucket API token with repository read and write permissions. Do not use your normal account password.
+
+You can create an API token from your Atlassian account security settings:
+https://id.atlassian.com/manage-profile/security/api-tokens
+
+
+Step 16: Verify uploaded project
+Return to Bitbucket in Chrome.
+
+Refresh the repository page and open the Source section.
+
+You should see the index.html file.
+Step 17: Create a new branch
+Return to Git Bash.
+git branch feature
+
+
+Step 18: Switch to feature branch
+git checkout feature
+
+
+Step 19: Check current branch
+git branch
+
+
+Expected output:
+* feature
+  main
+
+
+Step 20: Modify HTML file in feature branch
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitbucket Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Bitbucket Practical</p>
+    <h2>This is Feature Branch</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 21: Check modified file
+git status
+git diff
+
+
+Press q to exit if required.
+Step 22: Add and commit feature branch changes
+git add index.html
+git commit -m "Added feature branch content"
+
+
+Step 23: Push feature branch to Bitbucket
+git push -u origin feature
+
+
+Step 24: Switch back to main branch
+git checkout main
+
+
+Step 25: Merge feature branch into main branch
+git merge --no-ff feature -m "Merged feature branch into main"
+
+
+Step 26: Verify merged HTML file
+cat index.html
+
+
+Step 27: Push merged main branch to Bitbucket
+git push origin main
+
+
+Step 28: Display commit history
+git log
+
+
+Press q to exit if required.
+Step 29: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Merged feature branch into main
+b62a345 Added feature branch content
+a51b234 Created HTML project
+
+
+Step 30: Display chronological history of commits
+git log --reverse --oneline
+
+
+Expected output:
+a51b234 Created HTML project
+b62a345 Added feature branch content
+c73d456 Merged feature branch into main
+
+
+Step 31: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 32: Verify final repository status
+git branch -a
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+Step 33: Verify project on Bitbucket
+Open your Bitbucket repository in Chrome.
+
+Refresh the page.
+
+Open the Source section and select the main branch.
+
+Open index.html and verify the updated HTML code.
+
+
+
+
+Q2
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+cd /c
+mkdir GitHubProject5
+cd GitHubProject5
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitHub Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+start index.html
+
+
+Step 7: Check Git status
+git status
+
+
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 10: Create a GitHub repository
+Open Google Chrome and visit:
+https://github.com/new
+
+
+Sign in to your GitHub account.
+
+Enter the following details:
+- Repository name: GitHubProject5
+- Visibility: Public
+- Add README: No
+- Add .gitignore: No
+- Add license: No
+Click Create repository.
+Step 11: Copy GitHub repository URL
+Copy the HTTPS URL of your newly created repository.
+
+It will look similar to:
+https://github.com/YOUR_USERNAME/GitHubProject5.git
+
+
+Step 12: Connect local repository to GitHub
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/GitHubProject5.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 13: Verify remote repository
+git remote -v
+
+
+Step 14: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+Step 15: Verify uploaded project
+Open your GitHub repository in Chrome and refresh the page.
+
+You should see the index.html file.
+Step 16: Create a new branch
+Return to Git Bash.
+git branch feature
+
+
+Step 17: Switch to feature branch
+git checkout feature
+
+
+Step 18: Check current branch
+git branch
+
+
+Expected output:
+* feature
+  main
+
+
+Step 19: Modify HTML file in feature branch
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitHub Practical</p>
+    <h2>This is Feature Branch</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 20: Check modified file
+git status
+git diff
+
+
+Press q to exit if required.
+Step 21: Add and commit feature branch changes
+git add index.html
+git commit -m "Added feature branch content"
+
+
+Step 22: Push feature branch to GitHub
+git push -u origin feature
+
+
+Step 23: Switch back to main branch
+git checkout main
+
+
+Step 24: Merge feature branch into main branch
+git merge --no-ff feature -m "Merged feature branch into main"
+
+
+Step 25: Push merged main branch to GitHub
+git push origin main
+
+
+Step 26: Display commit history
+git log
+
+
+Press q to exit if required.
+Step 27: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Merged feature branch into main
+b62a345 Added feature branch content
+a51b234 Created HTML project
+
+
+Step 28: Display chronological history of commits
+git log --reverse --oneline
+
+
+Step 29: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 30: Modify HTML file directly on GitHub
+Open Google Chrome.
+
+Open your GitHubProject5 repository.
+
+Select the main branch.
+
+Click the index.html file.
+
+Click the pencil icon (Edit this file).
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitHub Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitHub Practical</p>
+    <h2>This is Feature Branch</h2>
+    <h3>Updated Directly from GitHub</h3>
+</body>
+</html>
+
+
+Step 31: Commit changes on GitHub
+Click Commit changes.
+
+In the commit message box, enter:
+Updated HTML file from GitHub
+
+
+Select Commit directly to the main branch.
+
+Click Commit changes.
+
+Now the remote repository contains new changes that are not available on your local machine.
+Step 32: Pull changes to local machine
+Return to Git Bash.
+
+Make sure you are inside your project folder.
+cd /c/GitHubProject5
+git checkout main
+
+
+Now pull the latest changes from GitHub.
+git pull origin main
+
+
+Expected output:
+Updating b62a345..d84e567
+Fast-forward
+ index.html | 1 +
+ 1 file changed, 1 insertion(+)
+
+
+Step 33: Verify pulled changes
+cat index.html
+
+
+You should see the newly added line.
+<h3>Updated Directly from GitHub</h3>
+
+
+Step 34: Open updated HTML file in browser
+start index.html
+
+
+Expected browser output:
+Hello World
+Welcome to GitHub Practical
+This is Feature Branch
+Updated Directly from GitHub
+
+
+Step 35: Display final chronological commit history
+git log --reverse --oneline
+
+
+Expected output:
+a51b234 Created HTML project
+b62a345 Added feature branch content
+c73d456 Merged feature branch into main
+d84e567 Updated HTML file from GitHub
+
+
+Step 36: Verify final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+

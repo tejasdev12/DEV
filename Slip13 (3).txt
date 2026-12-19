@@ -1,0 +1,874 @@
+Q1
+
+
+Task 1: Repository Setup and Branching
+Step 1: Open Bitbucket website
+Open Google Chrome and visit:
+
+https://bitbucket.org/
+
+Sign in to your Bitbucket account.
+Step 2: Create a Bitbucket repository
+Click Create → Repository.
+
+Enter the following details:
+- Workspace: Select your workspace.
+- Project: Select or create a project.
+- Repository name: BitbucketProject11
+- Include README: Yes
+- Access level: Private or Public.
+Click Create repository.
+Step 3: Copy repository URL
+Open your newly created repository.
+
+Click Clone → HTTPS.
+
+Copy the repository URL.
+https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject11.git
+
+
+Step 4: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+git --version
+
+
+Step 5: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 6: Clone Bitbucket repository
+Enter the following commands in Git Bash.
+cd /c
+git clone https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject11.git
+
+
+Replace the URL with your actual Bitbucket repository URL.
+
+Complete authentication if requested.
+Step 7: Navigate to project folder
+cd bitbucketproject11
+
+
+Step 8: Check repository status and branch
+git status
+git branch
+
+
+Expected output:
+* main
+
+
+If the default branch is named master, rename it and push main before continuing.
+git branch -m main
+git push -u origin main
+
+
+Step 9: Create development branch
+git branch development
+
+
+Step 10: Switch to development branch
+git checkout development
+
+
+Step 11: Verify current branch
+git branch
+
+
+Expected output:
+* development
+  main
+
+
+Step 12: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitbucket Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Bitbucket</h2>
+    <p>This is Development Branch</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 13: Check Git status
+git status
+
+
+Step 14: Add file to staging area
+git add index.html
+
+
+Step 15: Commit changes
+git commit -m "Added HTML file in development branch"
+
+
+Step 16: Push development branch to Bitbucket
+git push -u origin development
+
+
+Step 17: Verify development branch on Bitbucket
+Open your Bitbucket repository in Google Chrome.
+
+Refresh the page.
+
+Go to Source → Branch dropdown → development.
+
+You should see the index.html file.
+
+Task 1 is completed.
+Task 2: Pull Request and Code Review
+Step 18: Open Pull Requests
+Open your Bitbucket repository in Google Chrome.
+
+From the left-side menu, click Pull requests.
+
+Click Create pull request.
+Step 19: Select source and destination branches
+Enter the following details:
+Field	Value
+Source branch	development
+Destination branch	main
+Title	Merge development into main
+Description	Added a simple HTML web application
+Step 20: Assign reviewer
+In the Reviewers section, select a team member if available.
+
+If no reviewer is available, perform a self-review by checking the file changes yourself.
+
+Click Create pull request.
+Step 21: Review the code
+Open the newly created pull request.
+
+Click the Diff or Files changed section.
+
+Open index.html and check the HTML code.
+
+
+
+
+Q2
+
+
+
+
+Task 1: Repository Setup and Branching
+Step 1: Open Bitbucket website
+Open Google Chrome and visit:
+
+https://bitbucket.org/
+
+Sign in to your Bitbucket account.
+Step 2: Create a new repository
+Click Create → Repository.
+
+Enter the following details:
+Field	Value
+Workspace	Select your workspace
+Project	Select or create a project
+Repository name	BitbucketProject12
+Include README	Yes
+Access level	Private
+Click Create repository.
+Step 3: Copy repository URL
+Open your newly created repository.
+
+Click Clone → HTTPS.
+
+Copy the repository URL.
+https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject12.git
+
+
+Step 4: Open Git Bash
+Open the Windows Start menu.
+
+Search for Git Bash and open it.
+git --version
+
+
+Step 5: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 6: Clone Bitbucket repository
+cd /c
+git clone https://bitbucket.org/YOUR_WORKSPACE/bitbucketproject12.git
+
+
+Replace the example URL with your actual Bitbucket repository URL.
+
+Complete authentication if requested.
+Step 7: Navigate to project folder
+cd bitbucketproject12
+
+
+Step 8: Check repository status
+git status
+git branch
+
+
+Expected output:
+* main
+
+
+If your branch is named master, execute:
+git branch -m main
+git push -u origin main
+
+
+Step 9: Create development branch
+git branch development
+
+
+Step 10: Switch to development branch
+git checkout development
+
+
+Step 11: Verify current branch
+git branch
+
+
+Expected output:
+* development
+  main
+
+
+Step 12: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bitbucket Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Bitbucket</h2>
+    <p>This is Development Branch</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 13: Check Git status
+git status
+
+
+Step 14: Add file to staging area
+git add index.html
+
+
+Step 15: Commit changes
+git commit -m "Added HTML file in development branch"
+
+
+Step 16: Push development branch to Bitbucket
+git push -u origin development
+
+
+Step 17: Verify development branch
+Open your Bitbucket repository in Chrome.
+
+Refresh the page.
+
+Go to Source → Branch dropdown → development.
+
+You should see the index.html file.
+
+Task 1 is completed.
+Task 2: Pull Request and Code Review
+Step 18: Create a pull request
+Open your Bitbucket repository.
+
+From the left-side menu, click Pull requests.
+
+Click Create pull request.
+Step 19: Select source and destination branches
+Enter the following details:
+Field	Value
+Source branch	development
+Destination branch	main
+Title	Merge development into main
+Description	Added HTML web application
+Step 20: Assign reviewer
+In the Reviewers section, select your team member if available.
+
+If no reviewer is available, perform a self-review by checking the code yourself.
+
+Click Create pull request.
+Step 21: Review HTML code
+Open the newly created pull request.
+
+Click the Diff or Files changed section.
+
+Check the index.html code.
+
+You can also test the file locally using Git Bash.
+start index.html
+
+
+Step 22: Add review comment
+Return to the Bitbucket pull request.
+
+Click the comment box and enter:
+HTML code reviewed and tested successfully.
+
+
+Click Add comment.
+Step 23: Merge pull request
+Click Merge.
+
+Select Merge commit if the merge strategy option is available.
+
+Click Confirm.
+Step 24: Verify merged changes
+Go to Bitbucket → Source.
+
+Select the main branch.
+
+You should see the index.html file.
+Step 25: Pull changes to local machine
+Return to Git Bash.
+git checkout main
+git pull origin main
+
+
+Step 26: Display commit history
+git log --reverse --oneline
+
+
+Expected output:
+a123456 Initial commit
+b234567 Added HTML file in development branch
+c345678 Merge development into main
+
+
+Step 27: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 28: Open HTML application
+start index.html
+
+
+Expected Output
+index.html
+
+
+
+
+
+
+
+Q2
+
+
+
+Task 1: Configuring Jenkins with GitHub
+Step 1: Install Jenkins
+Open Google Chrome and visit:
+
+https://www.jenkins.io/download/
+
+Download Jenkins for Windows.
+
+Install a supported Java JDK and Jenkins.
+
+If Jenkins is already installed, skip this step.
+Step 2: Start Jenkins
+Press Windows + R.
+
+Enter:
+services.msc
+
+
+Press Enter.
+
+Find Jenkins → Right-click → Start.
+Step 3: Open Jenkins Dashboard
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Enter your Jenkins username and password.
+
+Click Sign in.
+
+For a new installation, follow the unlock instructions and install the suggested plugins.
+Step 4: Install required Jenkins plugins
+Go to:
+Dashboard → Manage Jenkins → Plugins
+
+
+Open Available plugins and install the following plugins if not already installed:
+- Git Plugin
+- GitHub Plugin
+- Pipeline
+- GitHub Integration Plugin
+- Credentials Binding Plugin
+Restart Jenkins if required.
+Step 5: Start Apache server
+Open XAMPP Control Panel.
+
+Click Start in front of Apache.
+
+Open Chrome and enter:
+http://localhost
+
+
+If the XAMPP page opens, Apache is running successfully.
+Step 6: Open Git Bash
+Open the Windows Start menu.
+
+Search for Git Bash and open it.
+Step 7: Create a project folder
+cd /c
+mkdir JenkinsProject12
+cd JenkinsProject12
+
+
+Step 8: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins CI/CD</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins CI/CD Pipeline</h2>
+    <p>Automated Deployment Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 9: Initialize Git repository
+git init -b main
+
+
+Step 10: Add and commit HTML file
+git status
+git add index.html
+git commit -m "Created HTML application"
+
+
+Step 11: Create GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Enter the following details:
+Field	Value
+Repository name	JenkinsProject12
+Visibility	Public
+Add README	No
+Add .gitignore	No
+Add license	No
+Click Create repository.
+Step 12: Connect local repository to GitHub
+Copy your GitHub repository HTTPS URL.
+
+Return to Git Bash.
+git remote add origin https://github.com/YOUR_USERNAME/JenkinsProject12.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 13: Push project to GitHub
+git push -u origin main
+
+
+Open your GitHub repository and verify the index.html file.
+Step 14: Configure Shell executable in Jenkins
+Open Jenkins Dashboard.
+
+Go to:
+Manage Jenkins → System → Shell
+
+
+In the Shell executable box, enter:
+C:\Program Files\Git\bin\bash.exe
+
+
+Click Apply and Save.
+Task 2: Creating a CI/CD Pipeline
+Step 15: Create GitHub Personal Access Token
+Open Google Chrome and visit:
+
+https://github.com/settings/tokens
+
+Click Generate new token → Generate new token (classic).
+
+Enter the following details:
+Field	Value
+Note	JenkinsToken
+Expiration	7 days
+Scope	repo:status
+Click Generate token.
+
+Copy the generated token and keep it private.
+Step 16: Add GitHub token to Jenkins
+Open Jenkins Dashboard.
+
+Go to:
+Manage Jenkins → Credentials
+
+
+Click System → Global credentials → Add Credentials.
+
+Enter the following details:
+Field	Value
+Kind	Secret text
+Secret	Paste your GitHub token
+ID	github-token
+Description	GitHub build status token
+Click Create.
+Step 17: Create Jenkins Pipeline project
+Go to Jenkins Dashboard.
+
+Click New Item.
+
+Enter the project name:
+CI-CD-Project12
+
+
+Select Pipeline.
+
+Click OK.
+Step 18: Configure Build Triggers
+Scroll down to Build Triggers or Triggers.
+
+Select:
+GitHub hook trigger for GITScm polling
+
+
+Step 19: Configure Pipeline
+Scroll down to the Pipeline section.
+
+In Definition, select:
+Pipeline script
+
+
+Copy and paste the following complete code into the Script box.
+
+Replace YOUR_USERNAME with your actual GitHub username.
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/YOUR_USERNAME/JenkinsProject12.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh '''
+                mkdir -p build
+                cp index.html build/index.html
+                echo "Build Successful"
+                '''
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh '''
+                test -f build/index.html
+                grep "Hello World" build/index.html
+                echo "Test Successful"
+                '''
+            }
+        }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'build/index.html'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                mkdir -p /c/xampp/htdocs/JenkinsProject12
+                cp build/index.html /c/xampp/htdocs/JenkinsProject12/index.html
+                echo "Deployment Successful"
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            githubNotify context: 'Jenkins CI/CD',
+                         status: 'SUCCESS',
+                         description: 'Build Successful',
+                         credentialsId: 'github-token'
+        }
+
+        failure {
+            githubNotify context: 'Jenkins CI/CD',
+                         status: 'FAILURE',
+                         description: 'Build Failed',
+                         credentialsId: 'github-token'
+        }
+    }
+}
+
+
+Step 20: Save Jenkins Pipeline
+Click Apply and Save.
+Step 21: Run first build
+Open your CI-CD-Project12 job.
+
+Click Build Now.
+
+Wait until the build is completed.
+Step 22: Check Console Output
+Under Build History, click #1.
+
+Click Console Output.
+
+Expected output:
+Build Successful
+Test Successful
+Archiving artifacts
+Deployment Successful
+Finished: SUCCESS
+
+
+Pipeline Execution Flow
+Step 23: Verify archived artifacts
+Open:
+Jenkins → CI-CD-Project12 → Build #1
+
+
+Go to Build Artifacts.
+
+You should see:
+build/index.html
+
+
+Step 24: Verify GitHub build status
+Open your GitHub repository.
+
+Click the commits section.
+
+Open the latest commit.
+
+Verify the Jenkins CI/CD build status.
+
+Task 2 is completed.
+Task 3: Adding Deployment Step and Webhook
+Step 25: Verify deployed application
+Open Google Chrome and enter:
+http://localhost/JenkinsProject12/
+
+
+Expected output:
+Hello World
+
+Welcome to Jenkins CI/CD Pipeline
+
+Automated Deployment Practical
+
+
+Step 26: Download ngrok
+Open Google Chrome and visit:
+
+https://ngrok.com/
+
+Create an account and sign in.
+
+Download ngrok for Windows.
+
+Extract the downloaded file and place ngrok.exe inside:
+C:\ngrok
+
+
+Step 27: Configure ngrok authentication
+Open your ngrok Dashboard.
+
+Copy your Authtoken.
+
+Open Command Prompt.
+cd /d C:\ngrok
+
+
+Enter:
+ngrok config add-authtoken YOUR_AUTH_TOKEN
+
+
+Replace YOUR_AUTH_TOKEN with your actual ngrok token.
+Step 28: Create webhook traffic policy
+In CMD, enter:
+notepad webhook-policy.yml
+
+
+Copy and paste the following code.
+on_http_request:
+  - expressions:
+      - "req.url.path != '/github-webhook/'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403
+
+
+Save the file as webhook-policy.yml.
+
+Select All Files in Save as type.
+Step 29: Start ngrok
+Return to CMD.
+ngrok http 8080 --traffic-policy-file webhook-policy.yml
+
+
+Expected output:
+Forwarding
+https://abc123.ngrok-free.app
+    -> http://localhost:8080
+
+
+Copy your actual HTTPS forwarding URL.
+
+Do not close the CMD window.
+Step 30: Configure webhook secret in Jenkins
+Open Jenkins.
+
+Go to:
+Manage Jenkins → Credentials
+
+
+Add a Secret text credential containing a strong random secret.
+
+Go to:
+Manage Jenkins → System → GitHub → Advanced
+
+
+Select the shared-secret credential for webhook verification, if supported by your installed plugin.
+Step 31: Create GitHub Webhook
+Open your JenkinsProject12 repository in GitHub.
+
+Go to:
+Settings → Webhooks → Add webhook
+
+
+Enter the following details:
+Field	Value
+Payload URL	https://abc123.ngrok-free.app/github-webhook/
+Content type	application/json
+Secret	Same secret configured in Jenkins
+SSL verification	Enable
+Events	Just the push event
+Active	Checked
+Replace the example ngrok URL with your actual ngrok URL.
+
+Click Add webhook.
+Step 32: Verify webhook delivery
+Go to:
+GitHub → Settings → Webhooks
+
+
+Click your newly created webhook.
+
+Open Recent Deliveries.
+
+Expected response:
+200 OK
+
+
+Step 33: Modify HTML file
+Return to Git Bash.
+cd /c/JenkinsProject12
+notepad index.html
+
+
+Remove existing code and paste the following updated code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins CI/CD</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins CI/CD Pipeline</h2>
+    <p>Automated Deployment Practical</p>
+    <h3>Automatic Deployment Successful</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 34: Commit and push updated code
+git status
+git add index.html
+git commit -m "Updated website for automatic deployment"
+git push origin main
+
+
+Step 35: Verify automatic Jenkins build
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Open the CI-CD-Project12 job.
+
+Jenkins should automatically start a new build.
+
+Do not click Build Now manually.
+Step 36: Check Console Output
+Click the latest build number.
+
+Click Console Output.
+
+Expected output:
+Started by GitHub push
+Build Successful
+Test Successful
+Archiving artifacts
+Deployment Successful
+Finished: SUCCESS
+
+
+Step 37: Verify automatically deployed website
+Open Google Chrome and enter:
+http://localhost/JenkinsProject12/
+
+
+Press Ctrl + F5.
+Expected Final Output
+http://localhost/JenkinsProject12/
+
+Hello World
+Welcome to Jenkins CI/CD Pipeline
+Automated Deployment Practical
+Automatic Deployment Successful
+
+
+Step 38: Stop ngrok
+After showing the practical to the examiner, return to the CMD window where ngrok is running.
+
+Press Ctrl + C.
+
+
+

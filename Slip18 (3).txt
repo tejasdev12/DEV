@@ -1,0 +1,578 @@
+Q1
+
+
+
+Q.1 Applying CI Principles to Web Development Using Jenkins and Git. [13 Marks]
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir CIProject18
+cd CIProject18
+
+
+Step 4: Create index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins CI Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins</h2>
+    <p>Continuous Integration Using Git and Jenkins</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 5: Open HTML application
+Return to Git Bash and enter:
+start index.html
+
+
+Expected output:
+Hello World
+
+Welcome to Jenkins
+
+Continuous Integration Using Git and Jenkins
+
+
+Step 6: Initialize Git repository
+git init -b main
+
+
+Step 7: Add and commit HTML file
+git status
+git add index.html
+git commit -m "Created initial HTML project"
+
+
+Step 8: Create a GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Sign in to your GitHub account.
+
+Enter the following details:
+Field	Value
+Repository name	CIProject18
+Visibility	Public
+Add README	No
+Add .gitignore	No
+Add license	No
+Click Create repository.
+Step 9: Connect local repository to GitHub
+Copy the HTTPS repository URL.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/CIProject18.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 10: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+
+Open your GitHub repository and refresh the page. You should see the index.html file.
+Step 11: Start Jenkins
+Press Windows + R.
+
+Type:
+services.msc
+
+
+Press Enter.
+
+Find Jenkins in the services list.
+
+Right-click Jenkins → Start.
+
+If Jenkins is already running, continue to the next step.
+Step 12: Open Jenkins Dashboard
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Enter your Jenkins username and password.
+
+Click Sign in.
+Step 13: Check Jenkins Git plugin
+Go to:
+Dashboard → Manage Jenkins → Plugins
+
+
+Open Installed plugins and check whether the Git plugin is installed.
+
+If not, open Available plugins, search for Git and install it.
+Step 14: Create a new Jenkins project
+Go to Jenkins Dashboard.
+
+Click New Item.
+
+Enter the project name:
+CI-Project18
+
+
+Select Freestyle project.
+
+Click OK.
+Step 15: Configure General section
+In the Description box, enter:
+Continuous Integration using Jenkins and Git
+
+
+Step 16: Configure Source Code Management
+Scroll down to Source Code Management.
+
+Select Git.
+
+In the Repository URL box, enter:
+https://github.com/YOUR_USERNAME/CIProject18.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+
+Keep Credentials as None because the repository is public.
+
+In Branch Specifier, remove */master and enter:
+*/main
+
+
+Step 17: Configure Build Triggers
+Scroll down to Build Triggers.
+
+Select Poll SCM.
+
+In the Schedule box, enter:
+* * * * *
+
+
+Jenkins will check the GitHub repository for changes every minute.
+Step 18: Configure Build Steps
+Scroll down to Build Steps.
+
+Click Add build step → Execute Windows batch command.
+
+Copy and paste the following commands into the Command box.
+echo Build Started
+
+if not exist index.html exit /b 1
+
+findstr /C:"Hello World" index.html
+if errorlevel 1 exit /b 1
+
+echo Test Successful
+
+if not exist build mkdir build
+
+copy /Y index.html build\index.html
+if errorlevel 1 exit /b 1
+
+echo Build Successful
+
+
+Step 19: Configure Post-build Actions
+Scroll down to Post-build Actions.
+
+Click Add post-build action → Archive the artifacts.
+
+In the Files to archive box, enter:
+build/index.html
+
+
+Step 20: Save Jenkins configuration
+Click Apply → Save.
+Step 21: Build the project
+Open your CI-Project18 Jenkins job.
+
+Click Build Now.
+
+Wait until the build is completed.
+Step 22: Check Console Output
+Under Build History, click build #1.
+
+Click Console Output.
+
+Expected output:
+Build Started
+<h1>Hello World</h1>
+Test Successful
+1 file(s) copied.
+Build Successful
+Archiving artifacts
+Finished: SUCCESS
+
+
+Step 23: Verify build artifacts
+Open Jenkins project → Build #1.
+
+Under Build Artifacts, you should see:
+build/index.html
+
+
+Step 24: Modify index.html file
+Return to Git Bash.
+cd /c/CIProject18
+notepad index.html
+
+
+Press Ctrl + A, remove the existing code and paste the following updated code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins CI Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins</h2>
+    <p>Continuous Integration Using Git and Jenkins</p>
+    <h3>Automatic Build Successful</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 25: Check Git status and differences
+git status
+git diff
+
+
+Press q to exit if required.
+Step 26: Commit and push updated code
+git add index.html
+git commit -m "Updated HTML website"
+git push origin main
+
+
+Step 27: Verify automatic Jenkins build
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Open your CI-Project18 job.
+
+Wait for the next polling cycle.
+
+Jenkins should automatically start build #2.
+
+Do not click Build Now manually.
+Step 28: Check automatic build Console Output
+Click build #2 → Console Output.
+
+Expected output:
+Started by an SCM change
+Build Started
+Test Successful
+1 file(s) copied.
+Build Successful
+Archiving artifacts
+Finished: SUCCESS
+
+
+Step 29: Display Git commit history
+Return to Git Bash.
+git log --reverse --oneline
+
+
+Expected output:
+a123456 Created initial HTML project
+b234567 Updated HTML website
+
+
+
+
+
+Q2
+
+
+Task 1: Repository Setup and Initial Commit
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+cd /c
+mkdir GitHubProject18
+cd GitHubProject18
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Expected output:
+Initialized empty Git repository in C:/GitHubProject18/.git/
+
+
+Step 5: Create project.md file
+Enter the following commands in Git Bash.
+touch project.md
+notepad project.md
+
+
+Copy and paste the following content into Notepad.
+# Student Management System
+
+This project is used to manage student information.
+
+## Features
+
+- Add student details
+- View student details
+- Update student information
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Check Git status
+git status
+
+
+Expected output:
+On branch main
+
+No commits yet
+
+Untracked files:
+    project.md
+
+
+Step 7: Add file to staging area
+git add project.md
+
+
+Step 8: Commit changes
+git commit -m "Added initial project description"
+
+
+Step 9: Create a GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Enter the following details:
+Field	Value
+Repository name	GitHubProject18
+Visibility	Public
+Add README	No
+Add .gitignore	No
+Add license	No
+Click Create repository.
+Step 10: Connect local repository to GitHub
+Copy the HTTPS repository URL.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/GitHubProject18.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 11: Verify remote repository
+git remote -v
+
+
+Step 12: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+Step 13: Verify uploaded project
+Open your GitHub repository in Google Chrome.
+
+Refresh the page.
+
+You should see the project.md file.
+
+Click the file to view the project description.
+
+Task 1 is completed.
+Task 2: Branching and Merging
+Step 14: Create a new branch
+Return to Git Bash.
+git branch feature-branch
+
+
+Step 15: Switch to feature-branch
+git checkout feature-branch
+
+
+Step 16: Verify current branch
+git branch
+
+
+Expected output:
+* feature-branch
+  main
+
+
+Step 17: Modify project.md file
+notepad project.md
+
+
+Press Ctrl + A, remove the existing content and paste the following updated content.
+# Student Management System
+
+This project is used to manage student information.
+
+## Features
+
+- Add student details
+- View student details
+- Update student information
+- Delete student details
+- Search student records
+- Generate student reports
+
+## Technologies
+
+HTML, CSS, JavaScript and MySQL.
+
+
+Press Ctrl + S and close Notepad.
+Step 18: Check modified file status
+git status
+
+
+Expected output:
+On branch feature-branch
+
+Changes not staged for commit:
+    modified: project.md
+
+
+Step 19: Display file differences
+git diff
+
+
+Expected output includes:
++ - Delete student details
++ - Search student records
++ - Generate student reports
++
++ ## Technologies
++
++ HTML, CSS, JavaScript and MySQL.
+
+
+Press q to exit if required.
+Step 20: Add modified file to staging area
+git add project.md
+
+
+Step 21: Commit changes in feature-branch
+git commit -m "Added new features and technologies"
+
+
+Step 22: Push feature-branch to GitHub
+git push -u origin feature-branch
+
+
+Step 23: Verify feature-branch on GitHub
+Open your GitHub repository in Google Chrome.
+
+Refresh the page.
+
+Click the branch dropdown and select feature-branch.
+
+Open project.md and verify the updated content.
+Step 24: Switch back to main branch
+Return to Git Bash.
+git checkout main
+
+
+Step 25: Merge feature-branch into main
+git merge --no-ff feature-branch -m "Merged feature-branch into main"
+
+
+Expected output:
+Merge made by the 'ort' strategy.
+project.md | 7 +++++++
+1 file changed, 7 insertions(+)
+
+
+Step 26: Push updated main branch to GitHub
+git push origin main
+
+
+Step 27: Verify merged changes on GitHub
+Open your GitHub repository in Google Chrome.
+
+Refresh the page.
+
+Select the main branch.
+
+Open project.md.
+
+You should see all the updated features and technologies.
+Step 28: Display commit history
+git log --oneline
+
+
+Expected output:
+c345678 Merged feature-branch into main
+b234567 Added new features and technologies
+a123456 Added initial project description
+
+
+Step 29: Display chronological history
+git log --reverse --oneline
+
+
+Expected output:
+a123456 Added initial project description
+b234567 Added new features and technologies
+c345678 Merged feature-branch into main
+
+
+Step 30: Display graphical commit history
+git log --oneline --graph --all
+
+
+Expected output:
+*   c345678 Merged feature-branch into main
+|\
+| * b234567 Added new features and technologies
+|/
+* a123456 Added initial project description
+
+
+Step 31: Pull changes from GitHub
+git pull origin main
+
+
+Expected output:
+Already up to date.
+
+
+Step 32: Check final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean

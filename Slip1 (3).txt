@@ -1,0 +1,404 @@
+Q.1 
+
+
+Step 1: Open Git Bash
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project directory
+mkdir GitProject
+cd GitProject
+
+
+Step 4: Initialize Git repository
+git init
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to DevOps Practical</p>
+    <script>
+        console.log("My First Git Project");
+    </script>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+start index.html
+
+
+Step 7: Check Git repository status
+git status
+
+
+Step 8: Add file to the staging area
+git add index.html
+
+
+Step 9: Check staging area
+git status
+
+
+Step 10: Commit changes with a descriptive message
+git commit -m "Created simple HTML project"
+
+
+Step 11: Display commit history
+git log --oneline
+
+
+Step 12: Verify final repository status
+git status
+
+
+Expected output:
+nothing to commit, working tree clean
+
+
+
+Q2.
+
+
+
+Follow each step one by one. We will use Command Prompt (CMD) and Notepad. You do not need Eclipse.
+Step 1: Open Command Prompt
+- Press Windows + R on your keyboard.
+- Type cmd.
+- Press Enter.
+Step 2: Check Java installation
+Copy and paste this command into CMD and press Enter.
+java -version
+
+
+Also check the Java compiler.
+javac -version
+
+
+If Java is installed, it will display the version.
+Step 3: Check Maven installation
+In the same CMD window, enter:
+mvn -version
+
+
+If Maven is installed, it will display the Maven version, Java version and Maven location.
+
+If any command is not recognized, you need to install or configure Java or Maven before continuing.
+Step 4: Create a folder for the Maven practical
+Open This PC → Local Disk (C:).
+
+Create a new folder named MavenPractical.
+
+You can also create this folder directly using CMD.
+mkdir C:\MavenPractical
+
+
+Now go inside this folder using CMD.
+cd /d C:\MavenPractical
+
+
+Your CMD should look like this:
+C:\MavenPractical>
+
+
+Step 5: Create a Maven project
+In the same CMD window, copy and paste the complete command given below.
+mvn archetype:generate -DgroupId=com.example -DartifactId=MyProject -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+
+Press Enter and wait for the downloading process to complete.
+
+You should get:
+[INFO] BUILD SUCCESS
+
+
+Maven automatically creates a project named MyProject.
+Step 6: Open the Maven project
+In CMD, enter:
+cd MyProject
+
+
+Your CMD should now look like this:
+C:\MavenPractical\MyProject>
+
+
+To open the project folder in File Explorer, enter:
+explorer .
+
+
+You will see the src folder and pom.xml file.
+Step 7: Understand the project structure
+Your project folder will look like this:
+ MavenPractical
+
+ MyProject
+
+ pom.xml
+
+ src
+
+ main
+
+ java
+
+ com
+
+ example
+
+ App.java
+
+ test
+
+ java/com/example
+
+ AppTest.java
+
+
+You can also check the folder structure using CMD.
+tree /f
+
+
+Step 8: Open App.java file
+Go to File Explorer and open the following folders one by one.
+Local Disk (C:)
+MavenPractical
+MyProject
+src
+main
+java
+com
+example
+ App.java
+
+
+Right-click on App.java → Open with → Notepad.
+
+OR directly enter this command in CMD:
+notepad src\main\java\com\example\App.java
+
+
+Notepad will open the Java file.
+Step 9: Write Java code
+In Notepad, press Ctrl + A to select all existing code.
+
+Delete the existing code and paste the following program.
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+        System.out.println("Welcome to Maven Project");
+    }
+}
+
+
+Press Ctrl + S to save the file.
+
+Close Notepad.
+Step 10: Open pom.xml file
+Go to the following location in File Explorer.
+C:\MavenPractical\MyProject
+
+
+Find the pom.xml file.
+
+Right-click on pom.xml → Open with → Notepad.
+
+OR directly enter this command in CMD:
+notepad pom.xml
+
+
+Step 11: Configure POM file and add dependency
+In Notepad, press Ctrl + A and delete all existing content.
+
+Copy and paste the following XML code.
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MyProject</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
+
+Press Ctrl + S to save the file.
+
+Close Notepad.
+
+Here, JUnit is added as a dependency for Java testing.
+Step 12: Download dependencies
+Return to your CMD window.
+
+Make sure your current location is:
+C:\MavenPractical\MyProject>
+
+
+Now enter:
+mvn dependency:resolve
+
+
+Wait until you get:
+[INFO] BUILD SUCCESS
+
+
+Step 13: Check added dependencies
+Enter the following command in CMD.
+mvn dependency:tree
+
+
+Expected output:
+com.example:MyProject:jar:1.0-SNAPSHOT
+\- junit:junit:jar:4.13.2:test
+   \- org.hamcrest:hamcrest-core:jar:1.3:test
+
+[INFO] BUILD SUCCESS
+
+
+This confirms that the JUnit dependency is added successfully.
+Step 14: Compile Java code using Maven
+Enter the following command in CMD.
+mvn compile
+
+
+Wait until compilation is completed.
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Maven automatically creates a target folder containing the compiled Java class.
+Step 15: Check compiled Java file
+Go to File Explorer and open:
+C:\MavenPractical\MyProject\target\classes\com\example
+
+
+You should see the App.class file.
+MyProject
+target
+classes
+com
+example
+ App.class
+
+
+Step 16: Run Java program
+Return to CMD. Make sure you are inside the MyProject folder.
+
+Enter:
+java -cp target/classes com.example.App
+
+
+Final output:
+Command PromptC:\MavenPractical\MyProject>java -cp target/classes com.example.App
+
+Hello World
+Welcome to Maven Project
+
+C:\MavenPractical\MyProject>
+
+
+Remove the existing code and paste the following code.
+package com.example;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello World");
+        System.out.println("Welcome to Maven Project");
+    }
+}
+
+
+Press Ctrl + S and close Notepad.
+Step 7: Open pom.xml file
+notepad pom.xml
+
+
+Remove the existing code and paste the following code.
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example</groupId>
+    <artifactId>MyProject</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <properties>
+        <maven.compiler.source>8</maven.compiler.source>
+        <maven.compiler.target>8</maven.compiler.target>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
+
+Press Ctrl + S and close Notepad.
+Step 8: Download dependencies
+mvn dependency:resolve
+
+
+Step 9: Display project dependencies
+mvn dependency:tree
+
+
+Step 10: Compile Java code using Maven
+mvn compile
+
+
+Expected output:
+[INFO] BUILD SUCCESS
+
+
+Step 11: Execute Java program
+java -cp target/classes com.example.App
+
+
+Expected output:
+Hello World
+Welcome to Maven Project
+
+
+
+
+

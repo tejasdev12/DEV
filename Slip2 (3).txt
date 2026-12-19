@@ -1,0 +1,370 @@
+Q1
+
+
+Task 1: Dockerfile Creation and Build
+Step 1: Start Docker Desktop
+Open the Windows Start menu, search for Docker Desktop and open it.
+
+Wait until the Docker Engine starts running.
+Step 2: Open Command Prompt (CMD)
+Press Windows + R, type cmd and press Enter.
+
+Check Docker installation.
+docker --version
+
+
+Check whether Docker Engine is running.
+docker info
+
+
+Step 3: Create a project folder
+Copy and paste the following commands into CMD.
+mkdir C:\DockerProject
+cd /d C:\DockerProject
+
+
+Your CMD location should be:
+C:\DockerProject>
+
+
+Step 4: Create an HTML file
+Enter the following command in CMD.
+notepad index.html
+
+
+Notepad will ask whether you want to create a new file. Click Yes.
+
+Copy and paste the following HTML code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Practical</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Docker</h2>
+    <p>My First Docker Container</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 5: Create a Dockerfile
+Return to CMD and enter:
+notepad Dockerfile
+
+
+Click Yes if Notepad asks to create a new file.
+
+Copy and paste the following code.
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+
+Now press Ctrl + Shift + S.
+
+In the Save As window:
+- File name: Dockerfile
+- Save as type: All Files
+- Location: C:\DockerProject
+- Click Save and close Notepad.
+Important: The file name must be Dockerfile, not Dockerfile.txt.
+Step 6: Verify project files
+Enter the following command in CMD.
+dir
+
+
+Your project folder should contain these two files.
+ DockerProject
+
+ index.html
+
+ Dockerfile
+
+
+Step 7: Build Docker image
+Make sure CMD is inside the DockerProject folder.
+
+Enter:
+docker build -t mywebsite:v1 .
+
+
+Wait until the image building process is completed.
+
+Here, mywebsite is the image name and v1 is the image tag.
+Step 8: Check Docker image
+docker images
+
+
+Expected output:
+REPOSITORY    TAG
+mywebsite     v1
+nginx         latest
+
+
+Task 2: Running and Managing Containers
+Step 9: Run Docker container
+Enter the following command in CMD.
+docker run -d -p 8080:80 --name mycontainer mywebsite:v1
+
+
+Here, 8080 is the host port and 80 is the container port.
+Step 10: Check running container
+docker ps
+
+
+Expected output:
+IMAGE           PORTS                  NAMES
+mywebsite:v1    0.0.0.0:8080->80/tcp    mycontainer
+
+
+Step 11: Open the website in browser
+Open Google Chrome.
+
+Enter the following URL in the address bar.
+
+http://localhost:8080
+
+Press Enter.
+
+Expected browser output:
+localhost:8080
+
+
+Hello World
+Welcome to Docker
+My First Docker Container
+
+
+Step 12: Stop Docker container
+Return to CMD and enter:
+docker stop mycontainer
+
+
+Expected output:
+mycontainer
+
+
+Step 13: Check stopped container
+docker ps -a
+
+
+The container status should show Exited.
+Step 14: Remove Docker container
+docker rm mycontainer
+
+
+Step 15: Verify container removal
+docker ps -a
+
+
+The mycontainer container should no longer appear.
+
+
+
+
+
+Q2
+
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir GitProject
+cd GitProject
+
+
+Step 4: Initialize Git repository
+git init -b master
+
+
+Expected output:
+Initialized empty Git repository
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+start index.html
+
+
+Step 7: Check Git status
+git status
+
+
+The index.html file will appear as an untracked file.
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 10: Modify HTML file
+Open the HTML file again.
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Website</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to Git Practical</p>
+    <h2>Learning Git and GitHub</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 11: Check modified file
+git status
+
+
+Step 12: Display changes
+git diff
+
+
+Press q if Git opens the output in a scrollable viewer.
+Step 13: Add modified file to staging area
+git add index.html
+
+
+Step 14: Commit modified file
+git commit -m "Updated HTML website"
+
+
+Step 15: Display chronological history of commits
+git log
+
+
+This displays the commit ID, author, date and commit message.
+
+Press q to exit.
+
+To display commit history in short format:
+git log --oneline
+
+
+Expected output:
+b72a123 Updated HTML website
+a81b456 Created HTML project
+
+
+To display commits from oldest to newest:
+git log --reverse --oneline
+
+
+Step 16: Open GitHub website
+Open Google Chrome and visit:
+
+https://github.com/
+
+Sign in to your GitHub account.
+Step 17: Create a new GitHub repository
+Click the + icon in the top-right corner and select New repository.
+
+Enter the following details.
+Create a new repository
+Repository nameGitProject
+DescriptionMy DevOps Practical Project
+Public
+
+ Add a README file
+
+ Add .gitignore
+
+ Add a license
+
+Create repository
+
+
+Keep README, .gitignore and license unselected.
+
+Click Create repository.
+Step 18: Copy GitHub repository URL
+After creating the repository, copy the HTTPS repository URL.
+
+It will look like this:
+https://github.com/YOUR_USERNAME/GitProject.git
+
+
+Step 19: Connect local repository to GitHub
+Return to Git Bash.
+
+Enter the following command with your actual GitHub repository URL.
+git remote add origin https://github.com/YOUR_USERNAME/GitProject.git
+
+
+Replace YOUR_USERNAME with your GitHub username.
+Step 20: Verify remote repository
+git remote -v
+
+
+Step 21: Push project to GitHub
+git push -u origin master
+
+
+If GitHub asks for authentication, sign in using the browser.
+
+Wait until the push is completed.
+Step 22: Verify uploaded project
+Return to your GitHub repository page in Chrome.
+
+Refresh the page.
+
+You should see the index.html file and two commits.
+Step 23: Verify final commit history
+Return to Git Bash and enter:
+git log --oneline
+git status
+
+
+Expected output:
+On branch master
+Your branch is up to date with 'origin/master'.
+
+nothing to commit, working tree clean
+
+
+
+
+
+
+

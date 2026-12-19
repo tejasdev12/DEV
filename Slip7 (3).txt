@@ -1,0 +1,733 @@
+Q1
+
+
+
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir GitLabProject7
+cd GitLabProject7
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitLab Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitLab Practical</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Open HTML file in browser
+start index.html
+
+
+Step 7: Check Git status
+git status
+
+
+Step 8: Add file to staging area
+git add index.html
+
+
+Step 9: Commit changes
+git commit -m "Created HTML project"
+
+
+Step 10: Open GitLab website
+Open Google Chrome and visit:
+https://gitlab.com/
+
+
+Sign in to your GitLab account.
+Step 11: Create a GitLab repository
+Go to the GitLab Dashboard.
+
+Click New project → Create blank project.
+
+Enter the following details:
+- Project name: GitLabProject7
+- Project URL: Select your username or namespace.
+- Visibility Level: Private or Public.
+- Initialize repository with a README: Uncheck.
+Click Create project.
+Step 12: Copy GitLab repository URL
+Open your newly created GitLab project.
+
+Click Code and copy the Clone with HTTPS URL.
+
+It will look similar to:
+https://gitlab.com/YOUR_USERNAME/GitLabProject7.git
+
+
+Step 13: Connect local repository to GitLab
+Return to Git Bash and enter:
+git remote add origin https://gitlab.com/YOUR_USERNAME/GitLabProject7.git
+
+
+Replace the example URL with your actual GitLab repository URL.
+Step 14: Verify remote repository
+git remote -v
+
+
+Step 15: Push project to GitLab
+git push -u origin main
+
+
+Complete authentication if requested.
+
+If GitLab asks for a password, use a Personal Access Token with write_repository permission.
+
+To create a token, go to GitLab → Edit profile → Access tokens.
+
+Create a token and use it as the password during Git authentication.
+Step 16: Verify uploaded project
+Return to GitLab in Google Chrome.
+
+Refresh the repository page.
+
+You should see the index.html file.
+Step 17: Create a new branch
+Return to Git Bash.
+git branch feature
+
+
+Step 18: Switch to feature branch
+git checkout feature
+
+
+Step 19: Check current branch
+git branch
+
+
+Expected output:
+* feature
+  main
+
+
+Step 20: Modify HTML file in feature branch
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitLab Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitLab Practical</p>
+    <h2>This is Feature Branch</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 21: Check modified file and differences
+git status
+git diff
+
+
+Press q to exit if required.
+Step 22: Add and commit feature branch changes
+git add index.html
+git commit -m "Added feature branch content"
+
+
+Step 23: Push feature branch to GitLab
+git push -u origin feature
+
+
+Step 24: Switch back to main branch
+git checkout main
+
+
+Step 25: Merge feature branch into main branch
+git merge --no-ff feature -m "Merged feature branch into main"
+
+
+Step 26: Push merged main branch to GitLab
+git push origin main
+
+
+Step 27: Display commit history
+git log
+
+
+Press q to exit if required.
+Step 28: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Merged feature branch into main
+b62a345 Added feature branch content
+a51b234 Created HTML project
+
+
+Step 29: Display chronological history of commits
+git log --reverse --oneline
+
+
+Step 30: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 31: Modify HTML file directly on GitLab
+Open Google Chrome.
+
+Open your GitLabProject7 repository.
+
+Select the main branch.
+
+Click the index.html file.
+
+Click Edit → Edit single file.
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GitLab Project</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <p>Welcome to GitLab Practical</p>
+    <h2>This is Feature Branch</h2>
+    <h3>Updated Directly from GitLab</h3>
+</body>
+</html>
+
+
+Step 32: Commit changes on GitLab
+Click Commit changes.
+
+Enter the following commit message:
+Updated HTML file from GitLab
+
+
+Select the main branch as the target branch.
+
+Click Commit changes.
+
+Now GitLab contains new changes that are not available on your local computer.
+Step 33: Pull changes to local machine
+Return to Git Bash.
+cd /c/GitLabProject7
+git checkout main
+
+
+Pull the latest changes from GitLab.
+git pull origin main
+
+
+Expected output:
+Updating c73d456..d84e567
+Fast-forward
+ index.html | 1 +
+ 1 file changed, 1 insertion(+)
+
+
+Step 34: Verify pulled changes
+cat index.html
+
+
+You should see the newly added line.
+<h3>Updated Directly from GitLab</h3>
+
+
+Step 35: Open updated HTML file in browser
+start index.html
+
+
+Expected output:
+Hello World
+Welcome to GitLab Practical
+This is Feature Branch
+Updated Directly from GitLab
+
+
+Step 36: Display final chronological history
+git log --reverse --oneline
+
+
+Expected output:
+a51b234 Created HTML project
+b62a345 Added feature branch content
+c73d456 Merged feature branch into main
+d84e567 Updated HTML file from GitLab
+
+
+Step 37: Verify final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+
+
+
+
+Q2
+
+
+Step 1: Start Apache Server
+Open the Windows Start menu.
+
+Search for XAMPP Control Panel and open it.
+
+Click Start in front of Apache.
+
+Open Google Chrome and enter:
+http://localhost
+
+
+If the XAMPP page opens, Apache is running successfully.
+Step 2: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+git --version
+
+
+Step 3: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 4: Create a project folder
+cd /c
+mkdir WebhookProject
+cd WebhookProject
+
+
+Step 5: Create an index.html file
+touch index.html
+notepad index.html
+
+
+Copy and paste the following HTML code into Notepad.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins Webhook</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins Webhook Practical</h2>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Initialize Git repository
+Return to Git Bash and enter:
+git init -b main
+git status
+git add index.html
+git commit -m "Created HTML website"
+
+
+Step 7: Create a GitHub repository
+Open Google Chrome and visit:
+https://github.com/new
+
+
+Sign in to your GitHub account.
+
+Enter the following details:
+- Repository name: WebhookProject
+- Visibility: Public
+- Add README: No
+- Add .gitignore: No
+- Add license: No
+Click Create repository.
+Step 8: Connect local repository to GitHub
+Copy your GitHub repository HTTPS URL.
+
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/WebhookProject.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 9: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+
+Open your GitHub repository and verify the index.html file.
+Step 10: Start Jenkins
+Press Windows + R.
+
+Type:
+services.msc
+
+
+Press Enter.
+
+Find Jenkins in the services list.
+
+Right-click Jenkins and click Start if it is not already running.
+Step 11: Open Jenkins Dashboard
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Enter your Jenkins username and password.
+
+Click Sign in.
+Step 12: Install required Jenkins plugins
+Go to:
+Dashboard → Manage Jenkins → Plugins → Installed plugins
+
+
+Check whether the following plugins are installed:
+- Git Plugin
+- GitHub Plugin
+If they are not installed, go to Available plugins, search for them and install them.
+Step 13: Configure Shell executable in Jenkins
+Because we are using Windows, Jenkins needs Git Bash to execute shell commands.
+
+Go to:
+Dashboard → Manage Jenkins → System
+
+
+Scroll down and find the Shell section.
+
+In the Shell executable box, enter:
+C:\Program Files\Git\bin\bash.exe
+
+
+Click Apply and Save.
+
+If Git is installed in another location, enter the actual path of bash.exe.
+Step 14: Create a new Jenkins project
+Go to Jenkins Dashboard.
+
+Click New Item.
+
+Enter the project name:
+Webhook-CI-Project
+
+
+Select Freestyle project.
+
+Click OK.
+Step 15: Configure General section
+In the Description box, enter:
+Continuous Integration using GitHub Webhook and Jenkins
+
+
+Step 16: Configure Source Code Management
+Scroll down to Source Code Management.
+
+Select Git.
+
+In the Repository URL box, enter your actual GitHub repository URL.
+https://github.com/YOUR_USERNAME/WebhookProject.git
+
+
+Keep Credentials as None because the repository is public.
+
+In Branch Specifier, enter:
+*/main
+
+
+Step 17: Configure Build Triggers
+Scroll down to Build Triggers.
+
+Select:
+GitHub hook trigger for GITScm polling
+
+
+Do not select Poll SCM or Build periodically for this practical.
+
+The webhook will trigger Jenkins when new changes are pushed to GitHub.
+Step 18: Configure Execute Shell
+Scroll down to the Build Steps section.
+
+Click Add build step.
+
+Select Execute shell.
+
+Copy and paste the following commands into the Command box.
+set -e
+
+echo "Build Started"
+
+test -f "$WORKSPACE/index.html"
+
+mkdir -p /c/xampp/htdocs/WebhookProject
+
+cp "$WORKSPACE/index.html" /c/xampp/htdocs/WebhookProject/index.html
+
+echo "Deployment Successful"
+
+
+These commands check that the HTML file exists and copy it from the Jenkins workspace to the Apache server.
+Step 19: Save Jenkins configuration
+Scroll down to the bottom.
+
+Click Apply and then click Save.
+Step 20: Run first Jenkins build
+Open your Webhook-CI-Project job.
+
+Click Build Now.
+
+Wait until the build is completed.
+
+Under Build History, click #1.
+
+Click Console Output.
+
+Expected output:
+Build Started
+Deployment Successful
+Finished: SUCCESS
+
+
+Step 21: Verify deployed website
+Open Google Chrome and enter:
+http://localhost/WebhookProject/
+
+
+Expected output:
+Hello World
+Welcome to Jenkins Webhook Practical
+
+
+Step 22: Download ngrok
+GitHub cannot directly access Jenkins using localhost:8080. Therefore, we need a public HTTPS URL for the webhook.
+
+Open Google Chrome and visit:
+https://ngrok.com/
+
+
+Create an account and sign in.
+
+Go to the ngrok setup or download section.
+
+Download ngrok for Windows.
+
+Extract the downloaded ZIP file.
+
+Create a folder named ngrok in Local Disk C and place ngrok.exe inside it.
+
+The file location should be:
+C:\ngrok\ngrok.exe
+
+
+Step 23: Configure ngrok authentication
+Open your ngrok Dashboard.
+
+Go to Your Authtoken.
+
+Copy your authentication token.
+
+Open a new Command Prompt window.
+
+Enter:
+cd /d C:\ngrok
+
+
+Now enter:
+ngrok config add-authtoken YOUR_AUTH_TOKEN
+
+
+Replace YOUR_AUTH_TOKEN with your actual ngrok token.
+
+Keep your token private.
+Step 24: Create a public URL for Jenkins
+For safer testing, configure ngrok to forward only the GitHub webhook endpoint to Jenkins.
+
+Open Notepad using CMD:
+notepad webhook-policy.yml
+
+
+Paste the following configuration:
+on_http_request:
+  - expressions:
+      - "req.url.path != '/github-webhook/'"
+    actions:
+      - type: deny
+        config:
+          status_code: 403
+
+
+Save the file as webhook-policy.yml in C:\ngrok.
+
+Return to CMD and enter:
+ngrok http 8080 --traffic-policy-file webhook-policy.yml
+
+
+Expected forwarding output:
+Forwarding
+https://abc123.ngrok-free.app -> http://localhost:8080
+
+
+Copy your actual HTTPS forwarding URL.
+
+Keep this CMD window running.
+Step 25: Open GitHub repository settings
+Open Google Chrome.
+
+Open your WebhookProject repository on GitHub.
+
+Click Settings.
+
+From the left-side menu, click Webhooks.
+
+Click Add webhook.
+Step 26: Configure GitHub Webhook
+In the Payload URL box, enter your ngrok HTTPS URL followed by /github-webhook/.
+
+Example:
+https://abc123.ngrok-free.app/github-webhook/
+
+
+Replace the example ngrok URL with your actual URL.
+
+Configure the following settings:
+- Content type: application/json
+- SSL verification: Enable
+- Events: Just the push event
+- Active: Checked
+For an authenticated webhook, configure a shared secret in Jenkins under Manage Jenkins → System → GitHub advanced settings, using the shared-secret credential option if available. Enter the same secret in GitHub's Secret box.
+
+Click Add webhook.
+Step 27: Verify GitHub Webhook
+Go to:
+GitHub Repository → Settings → Webhooks
+
+
+Click your newly created webhook.
+
+Open Recent Deliveries.
+
+Check whether the webhook delivery is successful.
+
+Expected response:
+200 OK
+
+
+Step 28: Modify HTML file
+Return to Git Bash.
+cd /c/WebhookProject
+notepad index.html
+
+
+Remove existing code and paste the following code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jenkins Webhook</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+    <h2>Welcome to Jenkins Webhook Practical</h2>
+    <h3>Automatic Deployment Successful</h3>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 29: Commit and push updated code
+Return to Git Bash and enter:
+git status
+git add index.html
+git commit -m "Updated website for webhook testing"
+git push origin main
+
+
+Step 30: Check automatic Jenkins build
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Open your Webhook-CI-Project job.
+
+GitHub should automatically send a webhook notification to Jenkins.
+
+Jenkins should automatically start a new build.
+
+Do not click Build Now manually.
+Step 31: Check Jenkins Console Output
+Under Build History, click the new build number.
+
+Click Console Output.
+
+Expected output:
+Started by GitHub push
+Build Started
+Deployment Successful
+Finished: SUCCESS
+
+
+Step 32: Verify updated website
+Open Google Chrome and enter:
+http://localhost/WebhookProject/
+
+
+Press Ctrl + F5 to refresh the website.
+
+Expected output:
+Hello World
+Welcome to Jenkins Webhook Practical
+Automatic Deployment Successful
+
+
+Step 33: Verify webhook delivery
+Open your GitHub repository.
+
+Go to:
+Settings → Webhooks → Recent Deliveries
+
+
+Check the latest push event.
+
+Expected response:
+200 OK
+
+
+Step 34: Stop ngrok after completing the practical
+Go to the CMD window where ngrok is running.
+
+Press:
+Ctrl + C
+
+
+
+
+
+

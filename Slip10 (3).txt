@@ -1,0 +1,489 @@
+Q1
+
+Step 1: Download Docker Desktop
+Open Google Chrome and visit:
+
+https://www.docker.com/products/docker-desktop/
+
+Click Download for Windows and select the version suitable for your processor.
+Step 2: Install Docker Desktop
+Open the downloaded Docker Desktop installer.
+
+Keep the WSL 2 option selected if available.
+
+Click OK and complete the installation.
+
+Restart your computer if required.
+
+If WSL is not installed, open PowerShell as Administrator and enter:
+wsl --install
+
+
+Restart your computer after installation.
+Step 3: Start Docker Desktop
+Open the Windows Start menu.
+
+Search for Docker Desktop and open it.
+
+Wait until the Docker Engine starts.
+Step 4: Open Command Prompt
+Press Windows + R, type cmd and press Enter.
+
+Check Docker installation.
+docker --version
+
+
+Check whether Docker Engine is running.
+docker info
+
+
+Step 5: Create a project folder
+Enter the following commands in CMD.
+mkdir C:\DockerProject8
+cd /d C:\DockerProject8
+
+
+Step 6: Create an index.html file
+Enter the following command in CMD.
+notepad index.html
+
+
+If Notepad asks to create a new file, click Yes.
+
+Copy and paste the following HTML code.
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Docker Practical</title>
+</head>
+<body>
+    <h1>Hello, World!</h1>
+    <h2>Welcome to Docker</h2>
+    <p>Application deployed successfully.</p>
+</body>
+</html>
+
+
+Press Ctrl + S and close Notepad.
+Step 7: Create a Dockerfile
+Return to CMD and enter:
+notepad Dockerfile
+
+
+Click Yes to create a new file.
+
+Copy and paste the following code.
+FROM nginx:latest
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80
+
+
+Go to File → Save As.
+
+Enter the following details:
+- File name: Dockerfile
+- Save as type: All Files
+- Location: C:\DockerProject8
+Click Save and close Notepad.
+
+Important: The file name must be Dockerfile, not Dockerfile.txt.
+Step 8: Verify project files
+Return to CMD and enter:
+dir
+
+
+Expected project structure:
+DockerProject8
+    index.html
+    Dockerfile
+
+
+Step 9: Build and tag Docker image
+Make sure CMD is inside the following directory:
+C:\DockerProject8>
+
+
+Enter:
+docker build -t hello-app:v1 .
+
+
+Wait until the image is downloaded and the build process is completed.
+
+Here, hello-app is the image name and v1 is the image tag.
+Step 10: Display Docker images
+docker images
+
+
+Expected output:
+REPOSITORY    TAG
+hello-app     v1
+nginx         latest
+
+
+Step 11: Run Docker container
+Enter the following command in CMD.
+docker run -d -p 8080:80 --name hello-container hello-app:v1
+
+
+Here:
+- -d runs the container in the background.
+- -p 8080:80 maps host port 8080 to container port 80.
+- --name specifies the container name.
+- hello-app:v1 specifies the Docker image.
+Step 12: Check running container
+docker ps
+
+
+Expected output:
+IMAGE          PORTS                  NAMES
+hello-app:v1   0.0.0.0:8080->80/tcp   hello-container
+
+
+Step 13: Open application in browser
+Open Google Chrome and enter:
+http://localhost:8080
+
+
+Expected browser output:
+Hello, World!
+
+Welcome to Docker
+
+Application deployed successfully.
+
+
+Step 14: Check container logs
+Return to CMD and enter:
+docker logs hello-container
+
+
+This displays the container and Nginx server logs.
+Step 15: Stop Docker container
+After showing the running application to the examiner, enter:
+docker stop hello-container
+
+
+Step 16: Remove Docker container
+docker rm hello-container
+
+
+Step 17: Verify container status
+docker ps -a
+
+
+
+
+
+
+
+
+
+
+Q2
+
+
+Task 1: Repository Setup and Initial Commit
+Step 1: Open Git Bash
+Open the Windows Start menu, search for Git Bash and open it.
+
+Check Git installation.
+git --version
+
+
+Step 2: Configure Git username and email
+git config --global user.name "Pradip Dhokare"
+git config --global user.email "pradipdhokare50@gmail.com"
+
+
+Step 3: Create a project folder
+Enter the following commands in Git Bash.
+cd /c
+mkdir GitHubProject8
+cd GitHubProject8
+
+
+Step 4: Initialize Git repository
+git init -b main
+
+
+Expected output:
+Initialized empty Git repository
+
+
+Step 5: Create a project.md file
+Enter the following commands in Git Bash.
+touch project.md
+notepad project.md
+
+
+Copy and paste the following content into Notepad.
+# Student Management System
+
+This project is used to manage student information.
+
+## Features
+
+- Add student details
+- View student details
+- Manage student records
+
+## Technologies
+
+HTML, CSS, JavaScript and MySQL
+
+
+Press Ctrl + S and close Notepad.
+Step 6: Check Git status
+Return to Git Bash and enter:
+git status
+
+
+Expected output:
+On branch main
+
+No commits yet
+
+Untracked files:
+    project.md
+
+
+Step 7: Add file to staging area
+git add project.md
+
+
+Step 8: Check staging area
+git status
+
+
+Expected output:
+Changes to be committed:
+    new file: project.md
+
+
+Step 9: Commit changes
+git commit -m "Added initial project description"
+
+
+Step 10: Create a GitHub repository
+Open Google Chrome and visit:
+
+https://github.com/new
+
+Sign in to your GitHub account.
+
+Enter the following details:
+- Repository name: GitHubProject8
+- Visibility: Public
+- Add README: No
+- Add .gitignore: No
+- Add license: No
+Click Create repository.
+Step 11: Copy GitHub repository URL
+Copy the HTTPS URL of your newly created repository.
+
+It will look similar to:
+https://github.com/YOUR_USERNAME/GitHubProject8.git
+
+
+Step 12: Connect local repository to GitHub
+Return to Git Bash and enter:
+git remote add origin https://github.com/YOUR_USERNAME/GitHubProject8.git
+
+
+Replace YOUR_USERNAME with your actual GitHub username.
+Step 13: Verify remote repository
+git remote -v
+
+
+Step 14: Push project to GitHub
+git push -u origin main
+
+
+Complete GitHub authentication if requested.
+Step 15: Verify uploaded project
+Open your GitHubProject8 repository in Google Chrome.
+
+Refresh the page.
+
+You should see the project.md file.
+
+Click project.md to view the project description.
+
+Task 1 is completed.
+Task 2: Branching and Merging
+Step 16: Create a new branch
+Return to Git Bash and enter:
+git branch feature-branch
+
+
+Step 17: Switch to feature-branch
+git checkout feature-branch
+
+
+Step 18: Check current branch
+git branch
+
+
+Expected output:
+* feature-branch
+  main
+
+
+Step 19: Modify project.md file
+Enter the following command in Git Bash.
+notepad project.md
+
+
+Remove the existing content and paste the following updated content.
+# Student Management System
+
+This project is used to manage student information.
+
+## Features
+
+- Add student details
+- View student details
+- Manage student records
+- Update student details
+- Delete student details
+- Search student records
+
+## Technologies
+
+HTML, CSS, JavaScript and MySQL
+
+## New Feature
+
+Student login and authentication system.
+
+
+Press Ctrl + S and close Notepad.
+Step 20: Check modified file status
+Return to Git Bash and enter:
+git status
+
+
+Expected output:
+On branch feature-branch
+
+Changes not staged for commit:
+    modified: project.md
+
+
+Step 21: Display file differences
+git diff
+
+
+This displays the newly added project features.
+
+Press q to exit if required.
+Step 22: Add modified file to staging area
+git add project.md
+
+
+Step 23: Commit feature branch changes
+git commit -m "Added new features to project"
+
+
+Step 24: Push feature branch to GitHub
+git push -u origin feature-branch
+
+
+Step 25: Verify feature branch on GitHub
+Open your GitHub repository in Google Chrome.
+
+Refresh the page.
+
+Click the branch dropdown.
+
+Select feature-branch.
+
+Open project.md and verify the newly added features.
+Step 26: Switch back to main branch
+Return to Git Bash and enter:
+git checkout main
+
+
+Step 27: Merge feature-branch into main
+git merge --no-ff feature-branch -m "Merged feature-branch into main"
+
+
+Expected output:
+Merge made by the 'ort' strategy.
+project.md | 7 +++++++
+
+
+Step 28: Verify merged file
+cat project.md
+
+
+The file should contain all the newly added project features.
+Step 29: Push updated main branch to GitHub
+git push origin main
+
+
+Step 30: Display commit history
+git log
+
+
+Press q to exit if required.
+Step 31: Display short commit history
+git log --oneline
+
+
+Expected output:
+c73d456 Merged feature-branch into main
+b62a345 Added new features to project
+a51b234 Added initial project description
+
+
+Step 32: Display chronological history
+git log --reverse --oneline
+
+
+Expected output:
+a51b234 Added initial project description
+b62a345 Added new features to project
+c73d456 Merged feature-branch into main
+
+
+Step 33: Display graphical commit history
+git log --oneline --graph --all
+
+
+Step 34: Display local and remote branches
+git branch -a
+
+
+Expected output:
+  feature-branch
+* main
+  remotes/origin/feature-branch
+  remotes/origin/main
+
+
+Step 35: Verify final repository status
+git status
+
+
+Expected output:
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+
+Step 36: Verify merged changes on GitHub
+Open your GitHubProject8 repository in Google Chrome.
+
+Refresh the page.
+
+Select the main branch.
+
+Open project.md.
+
+Verify that all newly added features are available in the main branch.
+
+Click the commits section to verify the merge commit.
+
+
